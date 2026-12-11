@@ -19,6 +19,7 @@ import {
   BINANCE_PAY_ID,
   LTC_ADDRESS,
   LTC_PAYMENT_ENABLED,
+  MAX_GIFT_CARDS,
   PLAN_OPTIONS,
   USDT_TRX_ADDRESS,
   isOnSale,
@@ -44,9 +45,6 @@ type VerifyState = {
 };
 
 const PAYMENT_WEBHOOK_URL = apiUrl(ENDPOINTS.paymentWebhook);
-
-// Matches the backend limit; more than this is rejected with a 422.
-const MAX_GIFT_CARDS = 3;
 
 const formatUsd = (amount: number) => `$${amount}`;
 

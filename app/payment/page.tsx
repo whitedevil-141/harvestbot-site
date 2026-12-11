@@ -11,6 +11,7 @@ import {
   Copy,
   Home,
   MessageCircle,
+  Plus,
   Sparkles,
   UserRound,
   Wallet,
@@ -23,6 +24,7 @@ import {
   CHECKOUT_MAINTENANCE_MESSAGE,
   LTC_ADDRESS,
   LTC_PAYMENT_ENABLED,
+  MAX_GIFT_CARDS,
   PLAN_OPTIONS,
   USDT_TRX_ADDRESS,
   isOnSale,
@@ -239,7 +241,7 @@ function CheckoutContent() {
   const [discordName, setDiscordName] = useState<string | null>(() => getStoredDiscordName());
   const [discordAvatar, setDiscordAvatar] = useState<string | null>(() => getStoredDiscordAvatar());
   const [orderId, setOrderId] = useState("");
-  const [redeemCode, setRedeemCode] = useState("");
+  const [redeemCodes, setRedeemCodes] = useState<string[]>([""]);
   const [txId, setTxId] = useState("");
   const [existingUsername, setExistingUsername] = useState("");
   const [copiedTarget, setCopiedTarget] = useState<string | null>(null);
@@ -366,6 +368,13 @@ function CheckoutContent() {
   useEffect(() => {
     queueMicrotask(() => setVerifyState({ status: "idle" }));
   }, [method, coin, selectedPlanId]);
+
+  const updateRedeemCode = (index: number, value: string) =>
+    setRedeemCodes((codes) => codes.map((code, i) => (i === index ? value : code)));
+  const addRedeemCode = () =>
+    setRedeemCodes((codes) => (codes.length < MAX_GIFT_CARDS ? [...codes, ""] : codes));
+  const removeRedeemCode = (index: number) =>
+    setRedeemCodes((codes) => (codes.length > 1 ? codes.filter((_, i) => i !== index) : codes));
 
   // Restore a recently issued license key (1h) after a page refresh.
   useEffect(() => {
@@ -496,7 +505,7 @@ function CheckoutContent() {
 
     const trimmedExistingUsername = existingUsername.trim();
     const isExistingUser = Boolean(trimmedExistingUsername);
-    const payload: Record<string, string> = {};
+    const payload: Record<string, string | string[]> = {};
 
     if (trimmedExistingUsername) {
       payload.existing_username = trimmedExistingUsername;
@@ -512,14 +521,22 @@ function CheckoutContent() {
       }
       payload.order_id = orderId.trim();
     } else if (method === "gift_card") {
-      if (!redeemCode.trim()) {
+      const codes = redeemCodes.map((code) => code.trim()).filter(Boolean);
+      if (codes.length === 0) {
         setVerifyState({
           status: "error",
           message: "Enter your Binance gift card redeem code.",
         });
         return;
       }
-      payload.redeem_code = redeemCode.trim();
+      if (new Set(codes.map((code) => code.toLowerCase())).size !== codes.length) {
+        setVerifyState({
+          status: "error",
+          message: "Each gift card code can only be entered once.",
+        });
+        return;
+      }
+      payload.redeem_codes = codes;
     } else {
       if (!txId.trim()) {
         setVerifyState({
@@ -803,13 +820,18 @@ function CheckoutContent() {
                     <div>
                       <p className="text-sm font-semibold text-white">Binance Gift Card</p>
                       <p className="text-xs text-neutral-500">
-                        Pay with a Binance gift card and verify the redeem code.
+                        Pay with one or more Binance gift cards and verify the redeem codes.
                       </p>
                     </div>
                     <ol className="list-decimal pl-5 text-xs sm:text-sm text-neutral-400 space-y-1.5">
-                      <li>Buy a Binance USDT gift card for {formatUsd(selectedPlan.price)}.</li>
-                      <li>Locate the redeem code provided by Binance.</li>
-                      <li>Paste the redeem code in the verification panel.</li>
+                      <li>
+                        Buy Binance USDT gift cards totaling {formatUsd(selectedPlan.price)}. Use up
+                        to {MAX_GIFT_CARDS} cards of any amount, for example{" "}
+                        {formatUsd(Math.ceil(selectedPlan.price * 0.3))} +{" "}
+                        {formatUsd(selectedPlan.price - Math.ceil(selectedPlan.price * 0.3))}.
+                      </li>
+                      <li>Locate the redeem code provided by Binance for each card.</li>
+                      <li>Paste the redeem codes in the verification panel.</li>
                     </ol>
                   </div>
                 )}
@@ -1062,18 +1084,52 @@ function CheckoutContent() {
                 )}
 
                 {method === "gift_card" && (
-                  <div>
-                    <label className="text-xs sm:text-sm font-semibold text-white" htmlFor="redeem-code">
-                      Gift card redeem code
-                    </label>
-                    <input
-                      id="redeem-code"
-                      type="text"
-                      value={redeemCode}
-                      onChange={(e) => setRedeemCode(e.target.value)}
-                      placeholder="Binance gift card code (e.g. A1B2C3D4E5F6G7H8)"
-                      className="mt-2 w-full rounded-lg border border-white/10 bg-[#050505] px-3 py-2.5 text-xs sm:text-sm text-white outline-none placeholder:text-neutral-600 focus:border-[#23f8ff]/50 focus:ring-1 focus:ring-[#23f8ff]/30 transition-all font-mono"
-                    />
+                  <div className="space-y-3">
+                    {redeemCodes.map((code, index) => (
+                      <div key={index}>
+                        <div className="flex items-center justify-between">
+                          <label
+                            className="text-xs sm:text-sm font-semibold text-white"
+                            htmlFor={`redeem-code-${index}`}
+                          >
+                            {redeemCodes.length > 1
+                              ? `Gift card ${index + 1} redeem code`
+                              : "Gift card redeem code"}
+                          </label>
+                          {redeemCodes.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => removeRedeemCode(index)}
+                              className="text-xs font-semibold text-neutral-400 hover:text-red-300"
+                            >
+                              Remove
+                            </button>
+                          )}
+                        </div>
+                        <input
+                          id={`redeem-code-${index}`}
+                          type="text"
+                          value={code}
+                          onChange={(e) => updateRedeemCode(index, e.target.value)}
+                          placeholder="Binance gift card code (e.g. A1B2C3D4E5F6G7H8)"
+                          className="mt-2 w-full rounded-lg border border-white/10 bg-[#050505] px-3 py-2.5 text-xs sm:text-sm text-white outline-none placeholder:text-neutral-600 focus:border-[#23f8ff]/50 focus:ring-1 focus:ring-[#23f8ff]/30 transition-all font-mono"
+                        />
+                      </div>
+                    ))}
+                    {redeemCodes.length < MAX_GIFT_CARDS && (
+                      <button
+                        type="button"
+                        onClick={addRedeemCode}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#050505] px-3 py-1 text-xs font-semibold text-neutral-200 hover:border-[#23f8ff]/40"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                        Add another gift card ({redeemCodes.length}/{MAX_GIFT_CARDS})
+                      </button>
+                    )}
+                    <p className="text-xs text-neutral-500">
+                      Cards are redeemed as soon as you verify, so their total must reach{" "}
+                      {formatUsd(selectedPlan.price)}. Enter all cards at once.
+                    </p>
                   </div>
                 )}
 
