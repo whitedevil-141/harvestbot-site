@@ -43,7 +43,7 @@ export default function TermsOfService() {
             Terms of Service
           </h1>
           <p className="text-neutral-400 text-sm md:text-base max-w-2xl">
-            These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of Harvest Bot software, website at harvestbot.app, and related services. By using Harvest Bot, you agree to be bound by these Terms.
+            These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of Harvest Bot software, website at harvestbot.org, and related services. By using Harvest Bot, you agree to be bound by these Terms.
           </p>
         </div>
 
@@ -215,7 +215,7 @@ export default function TermsOfService() {
           {/* 18. Dispute Resolution */}
           <Section id="dispute-resolution" title="18. Dispute Resolution">
             <h3 className="text-white font-semibold mt-5 mb-2">Informal Resolution</h3>
-            <p>Before filing any formal proceeding, you agree to contact us at <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a> to attempt to resolve the dispute informally for a period of 30 days.</p>
+            <p>Before filing any formal proceeding, you agree to contact us at <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a> to attempt to resolve the dispute informally for a period of 30 days.</p>
 
             <h3 className="text-white font-semibold mt-5 mb-2">Binding Arbitration</h3>
             <p>Any dispute arising from these Terms that cannot be resolved informally shall be resolved through binding arbitration in Dhaka, Bangladesh, in accordance with the rules of the Bangladesh International Arbitration Centre (BIAC). The arbitration shall be conducted in English by a single arbitrator. Each party shall bear its own costs and fees.</p>
@@ -245,8 +245,8 @@ export default function TermsOfService() {
             <p>If you have any questions about these Terms, please contact us:</p>
             <div className="bg-white/3 border border-white/5 rounded-xl p-4 md:p-6 mt-4 space-y-2 text-neutral-400 text-sm">
               <p><strong className="text-white">Operator:</strong> Tanvir Hossen</p>
-              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a></p>
-              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.app" className="text-[#23f8ff] hover:underline">https://harvestbot.app</a></p>
+              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a></p>
+              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.org" className="text-[#23f8ff] hover:underline">https://harvestbot.org</a></p>
               <p><strong className="text-white">Discord:</strong> <a href="https://discord.com/invite/ymj4rEHpEV" className="text-[#23f8ff] hover:underline" target="_blank" rel="noopener noreferrer">Join our Discord Server</a></p>
               <p><strong className="text-white">Address:</strong> Gazipur, Dhaka, Bangladesh 1751</p>
             </div>

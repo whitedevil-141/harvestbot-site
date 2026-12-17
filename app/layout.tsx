@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     title: "Clash of Clans Farming Bot – Harvest Bot",
     description:
       "Auto farm resources, upgrade walls, and run your base 24/7.",
-    url: "https://harvestbot.app",
+    url: "https://harvestbot.org",
     siteName: "HarvestBot",
     images: [
       {
-        url: "https://harvestbot.app/og.png",
+        url: "https://harvestbot.org/og.png",
         width: 1200,
         height: 630,
       },

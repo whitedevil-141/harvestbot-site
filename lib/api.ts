@@ -38,8 +38,8 @@ const ENVIRONMENTS = {
     siteOrigin: `http://${LOCAL_HOST_FALLBACK}:${LOCAL_SITE_PORT}`,
   },
   production: {
-    apiBaseUrl: "https://api.harvestbot.app",
-    siteOrigin: "https://harvestbot.app",
+    apiBaseUrl: "https://api.harvestbot.org",
+    siteOrigin: "https://harvestbot.org",
   },
 } as const satisfies Record<string, ApiEnvironment>;
 
@@ -74,8 +74,8 @@ export const getEnv = (): ApiEnvironment => {
   // spelling the developer happens to type into the address bar. Ports are not
   // part of the site, so only the host has to match.
   //
-  // In production the problem does not arise: harvestbot.app and
-  // api.harvestbot.app share a registrable domain.
+  // In production the problem does not arise: harvestbot.org and
+  // api.harvestbot.org share a registrable domain.
   const localHost = isLoopback ? host : LOCAL_HOST_FALLBACK;
   const localBase = `http://${localHost}:${LOCAL_API_PORT}`;
   return {

@@ -90,7 +90,7 @@ export default function RefundPolicy() {
 
           {/* 4. Duplicate Charges */}
           <Section id="duplicate-charges" title="4. Duplicate Charges">
-            <p>If you believe you have been charged twice for the same license plan within a short period, please contact us immediately at <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a> with your transaction IDs. We will investigate and, upon confirmation of a duplicate charge, issue a full refund for the duplicate payment.</p>
+            <p>If you believe you have been charged twice for the same license plan within a short period, please contact us immediately at <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a> with your transaction IDs. We will investigate and, upon confirmation of a duplicate charge, issue a full refund for the duplicate payment.</p>
           </Section>
 
           {/* 5. Unauthorized Payments */}
@@ -138,7 +138,7 @@ export default function RefundPolicy() {
               <li>Permanent ban from purchasing future licenses;</li>
               <li>A ban from our Discord community.</li>
             </ul>
-            <p className="mt-3">If you have a legitimate issue, please contact us first at <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a>. We will work with you to resolve the matter before any dispute is filed.</p>
+            <p className="mt-3">If you have a legitimate issue, please contact us first at <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a>. We will work with you to resolve the matter before any dispute is filed.</p>
           </Section>
 
           {/* 11. How to Request a Refund */}
@@ -153,7 +153,7 @@ export default function RefundPolicy() {
             </ul>
             <p className="mt-3">Contact us through the following channels:</p>
             <div className="bg-white/3 border border-white/5 rounded-xl p-4 md:p-6 mt-4 space-y-2 text-neutral-400 text-sm">
-              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a></p>
+              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a></p>
               <p><strong className="text-white">Discord:</strong> <a href="https://discord.com/invite/ymj4rEHpEV" className="text-[#23f8ff] hover:underline" target="_blank" rel="noopener noreferrer">Join our Discord Server</a> and open a support ticket</p>
             </div>
             <p className="mt-4">We will acknowledge your request within 24&ndash;48 hours and process it within 5&ndash;10 business days.</p>
@@ -169,8 +169,8 @@ export default function RefundPolicy() {
             <p>If you have any questions about this Refund Policy, please contact us:</p>
             <div className="bg-white/3 border border-white/5 rounded-xl p-4 md:p-6 mt-4 space-y-2 text-neutral-400 text-sm">
               <p><strong className="text-white">Operator:</strong> Tanvir Hossen</p>
-              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a></p>
-              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.app" className="text-[#23f8ff] hover:underline">https://harvestbot.app</a></p>
+              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a></p>
+              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.org" className="text-[#23f8ff] hover:underline">https://harvestbot.org</a></p>
               <p><strong className="text-white">Discord:</strong> <a href="https://discord.com/invite/ymj4rEHpEV" className="text-[#23f8ff] hover:underline" target="_blank" rel="noopener noreferrer">Join our Discord Server</a></p>
               <p><strong className="text-white">Address:</strong> Gazipur, Dhaka, Bangladesh 1751</p>
             </div>

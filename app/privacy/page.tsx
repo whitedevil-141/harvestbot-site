@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-neutral-400 text-sm md:text-base max-w-2xl">
-            This Privacy Policy explains how Tanvir Hossen (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, and protects your personal information when you use Harvest Bot and visit harvestbot.app.
+            This Privacy Policy explains how Tanvir Hossen (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses, and protects your personal information when you use Harvest Bot and visit harvestbot.org.
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
             <h3 className="text-white font-semibold mt-5 mb-2">Withdraw Consent</h3>
             <p>Where processing is based on consent, you may withdraw it at any time without affecting the lawfulness of prior processing.</p>
 
-            <p className="mt-4">To exercise any of these rights, contact us at <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a>. We will respond within 30 days. If you are in the EEA or UK, you also have the right to lodge a complaint with your local data protection authority.</p>
+            <p className="mt-4">To exercise any of these rights, contact us at <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a>. We will respond within 30 days. If you are in the EEA or UK, you also have the right to lodge a complaint with your local data protection authority.</p>
           </Section>
 
           {/* 8. International Data Transfers */}
@@ -161,7 +161,7 @@ export default function PrivacyPolicy() {
 
           {/* 9. Children's Privacy */}
           <Section id="childrens-privacy" title="9. Children's Privacy">
-            <p>Harvest Bot is not intended for individuals under the age of 13 (or 16 in the EEA/UK). We do not knowingly collect personal information from children. If we become aware that a child has provided us with personal data, we will delete it immediately. If you believe a child has provided us with their data, please contact us at <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a>.</p>
+            <p>Harvest Bot is not intended for individuals under the age of 13 (or 16 in the EEA/UK). We do not knowingly collect personal information from children. If we become aware that a child has provided us with personal data, we will delete it immediately. If you believe a child has provided us with their data, please contact us at <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a>.</p>
           </Section>
 
           {/* 10. Cookies Policy */}
@@ -197,8 +197,8 @@ export default function PrivacyPolicy() {
             <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
             <div className="bg-white/3 border border-white/5 rounded-xl p-4 md:p-6 mt-4 space-y-2 text-neutral-400 text-sm">
               <p><strong className="text-white">Operator:</strong> Tanvir Hossen</p>
-              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.app" className="text-[#23f8ff] hover:underline">support@harvestbot.app</a></p>
-              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.app" className="text-[#23f8ff] hover:underline">https://harvestbot.app</a></p>
+              <p><strong className="text-white">Email:</strong> <a href="mailto:support@harvestbot.org" className="text-[#23f8ff] hover:underline">support@harvestbot.org</a></p>
+              <p><strong className="text-white">Website:</strong> <a href="https://harvestbot.org" className="text-[#23f8ff] hover:underline">https://harvestbot.org</a></p>
               <p><strong className="text-white">Discord:</strong> <a href="https://discord.com/invite/ymj4rEHpEV" className="text-[#23f8ff] hover:underline" target="_blank" rel="noopener noreferrer">Join our Discord Server</a></p>
               <p><strong className="text-white">Address:</strong> Gazipur, Dhaka, Bangladesh 1751</p>
             </div>

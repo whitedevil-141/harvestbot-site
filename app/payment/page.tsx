@@ -55,7 +55,7 @@ const resolveDiscordRedirectUri = () => {
   const configured = process.env.NEXT_PUBLIC_DISCORD_REDIRECT_URI;
   if (configured && configured.trim()) return configured.trim();
   if (window.location.hostname === "localhost") {
-    return "https://harvestbot.app/payment";
+    return "https://harvestbot.org/payment";
   }
   return `${window.location.origin}/payment`;
 };
@@ -1202,12 +1202,12 @@ function CheckoutContent() {
                       <li>
                         Download the bot from the home page or{" "}
                         <a
-                          href="https://harvestbot.app/download/setup.exe"
+                          href="https://harvestbot.org/download/setup.exe"
                           className="text-[#23f8ff] hover:underline"
                           target="_blank"
                           rel="noreferrer"
                         >
-                          https://harvestbot.app/download/setup.exe
+                          https://harvestbot.org/download/setup.exe
                         </a>
                         .
                       </li>
